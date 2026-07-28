@@ -6,23 +6,21 @@ from sqlalchemy import engine_from_config, pool
 
 from alembic import context
 
-# Make the project root importable when Alembic is run from the project root.
 sys.path.append(os.getcwd())
 
 from app.core.config import settings
 from app.db.base import Base
 
-# Alembic Config object, gives access to values in alembic.ini.
 config = context.config
 
-# Override the placeholder URL from alembic.ini with our app's real one.
+
 config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
 
-# Set up Python logging per alembic.ini.
+
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Metadata used for 'autogenerate' support.
+
 target_metadata = Base.metadata
 
 

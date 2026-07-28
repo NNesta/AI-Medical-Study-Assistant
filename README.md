@@ -60,8 +60,8 @@ ai-study-assistant/
 │           └── endpoints/
 │               ├── chat.py
 │               ├── sessions.py
-│               └── health.py
-├── demo_conversation.py             # plays out the full 15-turn exercise scenario
+│
+├
 ├── requirements.txt
 ├── .env.example
 └── README.md
@@ -69,13 +69,13 @@ ai-study-assistant/
 
 ### Why this layering?
 
-| Layer        | Responsibility                                              |
-|--------------|---------------------------------------------------------------|
-| `models/`    | How data is stored (SQLAlchemy tables)                        |
-| `schemas/`   | How data looks over the API (Pydantic, request/response)      |
-| `crud/`      | Raw database queries - the only place using a `Session` directly |
-| `services/`  | Business logic: talks to `crud/` and to Claude, has no HTTP knowledge |
-| `api/`       | HTTP routing only - parses the request, calls a service, returns the response |
+| Layer       | Responsibility                                                                |
+| ----------- | ----------------------------------------------------------------------------- |
+| `models/`   | How data is stored (SQLAlchemy tables)                                        |
+| `schemas/`  | How data looks over the API (Pydantic, request/response)                      |
+| `crud/`     | Raw database queries - the only place using a `Session` directly              |
+| `services/` | Business logic: talks to `crud/` and to Claude, has no HTTP knowledge         |
+| `api/`      | HTTP routing only - parses the request, calls a service, returns the response |
 
 Each layer only knows about the one below it. A route never touches
 SQLAlchemy directly, and `crud/` never knows anything about HTTP or Claude.
@@ -160,15 +160,16 @@ The API is now running at **http://127.0.0.1:8000**
 
 ## Working with Alembic (migrations)
 
-| Command                                              | What it does                                   |
-|-------------------------------------------------------|-------------------------------------------------|
-| `alembic upgrade head`                                | Apply all migrations (run this after cloning)   |
-| `alembic downgrade -1`                                | Roll back the last migration                    |
-| `alembic revision --autogenerate -m "add X column"`   | Generate a new migration from model changes     |
-| `alembic history`                                     | List all migrations                              |
-| `alembic current`                                     | Show which migration the DB is currently on     |
+| Command                                             | What it does                                  |
+| --------------------------------------------------- | --------------------------------------------- |
+| `alembic upgrade head`                              | Apply all migrations (run this after cloning) |
+| `alembic downgrade -1`                              | Roll back the last migration                  |
+| `alembic revision --autogenerate -m "add X column"` | Generate a new migration from model changes   |
+| `alembic history`                                   | List all migrations                           |
+| `alembic current`                                   | Show which migration the DB is currently on   |
 
 **Typical workflow when you change a model:**
+
 1. Edit/add a model under `app/models/` (and import it in `app/db/base.py`
    if it's a brand-new file).
 2. Run `alembic revision --autogenerate -m "describe the change"`.
@@ -195,12 +196,12 @@ talk to the assistant directly from the browser.
 
 All endpoints are versioned under `/api/v1`.
 
-| Method | Path                             | Description                                    |
-|--------|----------------------------------|--------------------------------------------------|
-| GET    | `/api/v1/health`                 | Health check, reports the configured model       |
-| POST   | `/api/v1/chat`                   | Send a message, get a reply (creates/continues a session) |
-| GET    | `/api/v1/sessions/{session_id}`  | View the full history of a conversation           |
-| DELETE | `/api/v1/sessions/{session_id}`  | Delete a conversation                             |
+| Method | Path                            | Description                                               |
+| ------ | ------------------------------- | --------------------------------------------------------- |
+| GET    | `/api/v1/health`                | Health check, reports the configured model                |
+| POST   | `/api/v1/chat`                  | Send a message, get a reply (creates/continues a session) |
+| GET    | `/api/v1/sessions/{session_id}` | View the full history of a conversation                   |
+| DELETE | `/api/v1/sessions/{session_id}` | Delete a conversation                                     |
 
 ### Example: start a conversation
 
@@ -247,20 +248,6 @@ since that's the topic that was active in this session (fetched from the
 database, not from memory).
 
 ---
-
-## Running the full demo scenario
-
-`demo_conversation.py` automates the exact 15-turn scenario from the
-exercise (multiple diseases -> pick one -> weather interruption ->
-back to the disease -> causes/symptoms/diagnosis/stages/treatment/
-prevention/complications/management/medications/lifestyle -> follow-ups).
-
-With the server running (and migrations applied) in one terminal, in
-another terminal run:
-
-```bash
-python demo_conversation.py
-```
 
 It prints every turn of the conversation to the console and, at the
 end, gives you the `session_id` so you can also inspect the full stored

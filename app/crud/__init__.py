@@ -1,4 +1,4 @@
-from app.crud.conversation import (  # noqa: F401
+from app.crud.conversation import (
     add_message,
     count_user_messages,
     create_conversation,

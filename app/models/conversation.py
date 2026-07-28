@@ -24,8 +24,6 @@ class Conversation(Base):
         DateTime(timezone=True), default=_utcnow, onupdate=_utcnow, nullable=False
     )
 
-    # Ordered by primary key so history always comes back in the order
-    # messages were actually sent.
     messages: Mapped[list["Message"]] = relationship(
         "Message",
         back_populates="conversation",

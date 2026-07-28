@@ -52,6 +52,6 @@ def delete_conversation(db: Session, session_id: str) -> bool:
     conversation = get_conversation(db, session_id)
     if conversation is None:
         return False
-    db.delete(conversation)  # cascades to its messages
+    db.delete(conversation)
     db.commit()
     return True

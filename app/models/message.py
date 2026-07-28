@@ -20,9 +20,7 @@ class Message(Base):
         index=True,
         nullable=False,
     )
-    role: Mapped[str] = mapped_column(
-        String(20), nullable=False
-    )  # "user" | "assistant"
+    role: Mapped[str] = mapped_column(String(20), nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_utcnow, nullable=False
